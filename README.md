@@ -1,162 +1,156 @@
-# 🌍 Tourist Management System
+# 🌍 Tourist Management System (REST API)
 
 ---
 
 ## 📌 1. Project Overview
 
-The Tourist Management System is a web-based application developed using the **Spring MVC framework**. It is designed to manage tourist information, travel bookings, and destination details efficiently. The system allows users to perform CRUD operations and ensures proper organization of tourism-related data.
+The Tourist Management System is a **RESTful web service** developed using **Spring Boot**. It is designed to manage tourist data, travel bookings, and destination details efficiently through API endpoints. The system supports CRUD operations and follows a clean layered architecture for better scalability and maintainability.
 
 ---
 
-## 🎯 2. Objectives
+## 🏗️ 2. Layered Architecture (Spring Boot REST)
 
-* To simplify the management of tourist data
-* To provide an efficient booking system
-* To maintain destination and travel records
-* To implement MVC architecture in a real-world project
+The application is structured into multiple layers:
 
 ---
 
-## 🚀 3. Features
+### 🔹 1. Controller Layer (REST Controller)
 
-### 👤 Tourist Management
+* Handles HTTP requests (GET, POST, PUT, DELETE)
+* Exposes REST API endpoints
+* Uses `@RestController` annotation
+* Communicates with Service Layer
 
-* Add new tourist
-* Update tourist details
-* Delete tourist
-* View tourist list
+👉 Example:
 
-### 🧳 Booking Management
+```java
+@RestController
+@RequestMapping("/tourists")
+public class TouristController {
 
-* Create booking
-* Update booking
-* Cancel booking
+    @Autowired
+    private TouristService service;
 
-### 📍 Destination Management
-
-* Add destinations
-* View destination details
+    @GetMapping("/{id}")
+    public Tourist getTourist(@PathVariable int id) {
+        return service.getTouristById(id);
+    }
+}
+```
 
 ---
 
-## 🏗️ 4. Architecture (Layered)
-
-The project follows a **layered architecture**:
-
-### 🔹 Controller Layer
-
-* Handles HTTP requests
-* Maps URLs to methods
-* Returns responses (JSP/JSON)
-
-### 🔹 Service Layer
+### 🔹 2. Service Layer
 
 * Contains business logic
-* Processes data before sending to repository
+* Validates and processes data
+* Acts as a bridge between Controller and Repository
 
-### 🔹 Repository Layer
+👉 Example:
+
+```java
+@Service
+public class TouristService {
+
+    @Autowired
+    private TouristRepository repository;
+
+    public Tourist getTouristById(int id) {
+        return repository.findById(id).orElse(null);
+    }
+}
+```
+
+---
+
+### 🔹 3. Repository Layer
 
 * Handles database operations
 * Uses Spring Data JPA
+* Extends JpaRepository
 
-### 🔹 Entity Layer
+👉 Example:
+
+```java
+@Repository
+public interface TouristRepository extends JpaRepository<Tourist, Integer> {
+}
+```
+
+---
+
+### 🔹 4. Entity Layer
 
 * Represents database tables
-* Uses JPA annotations
+* Uses JPA annotations like `@Entity`, `@Id`
+
+👉 Example:
+
+```java
+@Entity
+public class Tourist {
+
+    @Id
+    @GeneratedValue
+    private int id;
+    private String name;
+    private String destination;
+}
+```
+
+---
+
+## 🔄 3. Request Flow
+
+Client → Controller → Service → Repository → Database
+Database → Repository → Service → Controller → Client
+
+---
+
+## 🚀 4. Features
+
+* Add Tourist
+* Update Tourist
+* Delete Tourist
+* View Tourist Details
+* Manage Travel Data
 
 ---
 
 ## 🛠️ 5. Technologies Used
 
 * Java
-* Spring MVC
-* Spring Data JPA / Hibernate
+* Spring Boot
+* Spring Data JPA
+* Hibernate
 * MySQL
-* JSP / Thymeleaf
-* HTML, CSS
-* Maven
+* REST API
 
 ---
 
-## 📂 6. Project Structure
-
-src/main/java/com/tourist
-├── controller
-├── service
-├── repository
-├── entity
-└── config
-
----
-
-## ⚙️ 7. Setup Instructions
-
-### 1. Clone Repository
-
-git clone https://github.com/your-username/tourist-management.git
-
-### 2. Open in IDE
-
-Import into Eclipse / IntelliJ
-
-### 3. Configure Database
-
-Update application.properties:
-
-spring.datasource.url=jdbc:mysql://localhost:3306/touristdb
-spring.datasource.username=root
-spring.datasource.password=yourpassword
-
-spring.jpa.hibernate.ddl-auto=update
-
----
-
-### 4. Run Application
-
-mvn spring-boot:run
-
----
-
-## 🔗 8. API Endpoints
+## 🔗 6. API Endpoints
 
 | Method | Endpoint       | Description       |
 | ------ | -------------- | ----------------- |
 | GET    | /tourists      | Get all tourists  |
 | GET    | /tourists/{id} | Get tourist by ID |
-| POST   | /tourists      | Add tourist       |
+| POST   | /tourists      | Create tourist    |
 | PUT    | /tourists/{id} | Update tourist    |
 | DELETE | /tourists/{id} | Delete tourist    |
 
 ---
 
-## 📸 9. Sample JSON
+## 🔐 7. Future Enhancements
 
-{
-"name": "Ranjeet",
-"destination": "Goa",
-"budget": 20000
-}
-
----
-
-## 🔐 10. Future Enhancements
-
-* User Authentication (JWT)
+* JWT Authentication
 * Payment Integration
-* Travel History Tracking
-* Admin Dashboard
-* Frontend using React
+* Admin Panel
+* Frontend (React)
 
 ---
 
-## 👨‍💻 11. Author
+## 👨‍💻 8. Author
 
 Ranjeet Yadav
-
----
-
-## ⭐ 12. Support
-
-If you like this project, please give it a ⭐ on GitHub!
 
 ---
